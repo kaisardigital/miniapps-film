@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Apps Film</title>
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #0f172a; /* biru gelap */
+            color: white;
+        }
+
+        header {
+            padding: 15px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            background-color: #1e293b;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .container {
+            padding: 15px;
+        }
+
+        h2 {
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-left: 4px solid #3b82f6;
+            padding-left: 10px;
+        }
+
+        /* === GRID 3 KOLOM FIX === */
+        .film-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 poster ke samping */
+            gap: 12px;
+        }
+
+        .film-card {
+            background-color: #1e293b;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .film-card:hover {
+            transform: scale(1.05);
+        }
+
+        .film-cover {
+            width: 100%;
+            aspect-ratio: 2/3; /* rasio poster */
+            object-fit: cover;
+            background-color: #334155;
+        }
+
+        .film-title {
+            padding: 6px;
+            font-size: 13px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    🎬 Mini Apps Film
+</header>
+
+<div class="container">
+
+    <h2>Terbaru</h2>
+    <div class="film-grid" id="latest-films"></div>
+
+    <h2>Semua Film</h2>
+    <div class="film-grid" id="all-films"></div>
+
+</div>
+
+<script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+
+    // Dummy data contoh
+    const dummyFilms = [
+        { title: "Film 1", cover: "https://via.placeholder.com/300x450" },
+        { title: "Film 2", cover: "https://via.placeholder.com/300x450" },
+        { title: "Film 3", cover: "https://via.placeholder.com/300x450" },
+        { title: "Film 4", cover: "https://via.placeholder.com/300x450" },
+        { title: "Film 5", cover: "https://via.placeholder.com/300x450" },
+        { title: "Film 6", cover: "https://via.placeholder.com/300x450" }
+    ];
+
+    function renderFilms() {
+        const latest = document.getElementById("latest-films");
+        const all = document.getElementById("all-films");
+
+        dummyFilms.forEach((film, index) => {
+            const card = document.createElement("div");
+            card.className = "film-card";
+            card.innerHTML = `
+                <img src="${film.cover}" class="film-cover">
+                <div class="film-title">${film.title}</div>
+            `;
+
+            if (index < 3) {
+                latest.appendChild(card.cloneNode(true));
+            }
+
+            all.appendChild(card);
+        });
+    }
+
+    renderFilms();
+</script>
+
+</body>
+</html>
